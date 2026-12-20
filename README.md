@@ -25,3 +25,18 @@ macOS / Linux: `sh start.sh`
 [Open the app](http://127.0.0.1:8824/).
 
 </details>
+
+<details>
+<summary>Command line</summary>
+
+Same manifest format as the browser tool, for scripts and large folders:
+
+```sh
+node cli.mjs create /path/to/folder --out manifest.json   # write a manifest (never overwrites without --force)
+node cli.mjs verify /path/to/copy --manifest manifest.json # exit 0 = identical, 1 = differences, 2 = error
+node cli.mjs diff old.json new.json                        # compare two manifests
+```
+
+Options: `--exclude GLOB` (repeatable, e.g. `node_modules`, `*.log`), `--include-root-name`, `--json`, `--show-same`. Run `node cli.mjs help` for details. Symbolic links are skipped and reported.
+
+</details>

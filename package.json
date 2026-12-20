@@ -1,11 +1,17 @@
 {
   "name": "backup-manifest",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
+  "bin": {
+    "backup-manifest": "./cli.mjs"
+  },
   "scripts": {
     "start": "node server.mjs",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "manifest": "node cli.mjs create",
+    "verify": "node cli.mjs verify",
+    "diff": "node cli.mjs diff"
   },
   "engines": {
     "node": ">=22"

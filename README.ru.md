@@ -25,3 +25,18 @@ macOS / Linux: `sh start.sh`
 [Открыть приложение](http://127.0.0.1:8824/).
 
 </details>
+
+<details>
+<summary>Командная строка</summary>
+
+Тот же формат манифеста, что и в браузере, для скриптов и больших папок:
+
+```sh
+node cli.mjs create /path/to/folder --out manifest.json   # записать манифест (без --force не перезаписывает)
+node cli.mjs verify /path/to/copy --manifest manifest.json # код 0 — совпадает, 1 — есть расхождения, 2 — ошибка
+node cli.mjs diff old.json new.json                        # сравнить два манифеста
+```
+
+Параметры: `--exclude GLOB` (можно повторять, например `node_modules`, `*.log`), `--include-root-name`, `--json`, `--show-same`. Справка: `node cli.mjs help`. Символические ссылки пропускаются и выводятся в отчёте.
+
+</details>
