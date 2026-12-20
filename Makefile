@@ -1,9 +1,14 @@
+.PHONY: start test clean clean-apply
+
 start:
 	node server.mjs
+
 test:
 	node --test tests/*.test.mjs
 
-# BEGIN DATA MAINTENANCE — Windows; existing targets are preserved.
-MAINTAIN_EXISTING_TARGETS := start test
-include ../../04-tools/admin/project-maintenance/maintenance.mk
-# END DATA MAINTENANCE
+# Dry run: lists junk (node_modules, runtime, logs, OS files). Nothing is deleted.
+clean:
+	node scripts/clean.mjs
+
+clean-apply:
+	node scripts/clean.mjs --apply

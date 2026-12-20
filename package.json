@@ -11,7 +11,9 @@
     "test": "node --test tests/*.test.mjs",
     "manifest": "node cli.mjs create",
     "verify": "node cli.mjs verify",
-    "diff": "node cli.mjs diff"
+    "diff": "node cli.mjs diff",
+    "clean": "node scripts/clean.mjs",
+    "clean:apply": "node scripts/clean.mjs --apply"
   },
   "engines": {
     "node": ">=22"
